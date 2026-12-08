@@ -1,0 +1,1928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0912">
+  <title>UNKNOWN! — Official Website</title>
+
+  <style>
+    :root {
+      --background: #0b0912;
+      --surface: #15111f;
+      --text: #eee8ff;
+      --muted: #c0b3e2;
+      --border: #44345f;
+      --button-text: #120d1c;
+      --accent-day: #d7a8c3;
+      --accent-day-strong: #c989ad;
+      --accent-night: #c8a9ff;
+      --accent-night-strong: #a67cff;
+    }
+
+    body[data-era="bubblegum"] {
+      --accent-day: #d7a8c3;
+      --accent-day-strong: #c989ad;
+      --accent-night: #ffb6df;
+      --accent-night-strong: #f27bc2;
+    }
+
+    body[data-era="starlight"] {
+      --accent-day: #9c91d5;
+      --accent-day-strong: #7669bd;
+      --accent-night: #c8a9ff;
+      --accent-night-strong: #a67cff;
+    }
+
+    body[data-era="ocean"] {
+      --accent-day: #78aab6;
+      --accent-day-strong: #4b8797;
+      --accent-night: #9cecff;
+      --accent-night-strong: #51c8e8;
+    }
+
+    body[data-era="cherry"] {
+      --accent-day: #cc8499;
+      --accent-day-strong: #af536f;
+      --accent-night: #ff9aaf;
+      --accent-night-strong: #f35e83;
+    }
+
+    body[data-theme="day"] {
+      color-scheme: light;
+      --background: #fffdfE;
+      --surface: #fff7fb;
+      --text: #594552;
+      --muted: #826a7b;
+      --border: #efdce7;
+      --button-text: #382432;
+      --accent: var(--accent-day);
+      --accent-strong: var(--accent-day-strong);
+    }
+
+    body[data-theme="night"] {
+      color-scheme: dark;
+      --background: #0b0912;
+      --surface: #15111f;
+      --text: #eee8ff;
+      --muted: #c0b3e2;
+      --border: #44345f;
+      --button-text: #120d1c;
+      --accent: var(--accent-night);
+      --accent-strong: var(--accent-night-strong);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      background: var(--background);
+      color: var(--text);
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      transition: background 250ms ease, color 250ms ease;
+    }
+
+    body.overlay-open {
+      overflow: hidden;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit;
+    }
+
+    header,
+    main,
+    footer {
+      position: relative;
+      z-index: 2;
+      width: min(100% - 40px, 1000px);
+      margin: 0 auto;
+    }
+
+    .site-header,
+    .fan-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding: 24px 0;
+    }
+
+    .logo {
+      color: var(--accent-strong);
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-decoration: none;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+
+    nav a,
+    .back-link {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    nav a:hover,
+    .back-link:hover {
+      color: var(--accent-strong);
+    }
+
+    .hero {
+      min-height: 72vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 60px 0;
+    }
+
+    .eyebrow {
+      color: var(--accent-strong);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.82rem;
+      font-weight: bold;
+    }
+
+    h1 {
+      margin: 8px 0;
+      color: var(--accent-strong);
+      font-size: clamp(4rem, 15vw, 9rem);
+      line-height: 0.9;
+      letter-spacing: -0.07em;
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      color: var(--accent-strong);
+      font-size: clamp(2rem, 5vw, 3rem);
+    }
+
+    h3 {
+      color: var(--accent-strong);
+    }
+
+    .hero-copy {
+      max-width: 560px;
+      color: var(--muted);
+      font-size: 1.15rem;
+    }
+
+    .button,
+    .secondary-button,
+    .share-button {
+      display: inline-block;
+      width: fit-content;
+      padding: 11px 18px;
+      border: 0;
+      border-radius: 999px;
+      font-weight: bold;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 150ms ease, background 150ms ease;
+    }
+
+    .button {
+      margin-top: 16px;
+      background: var(--accent);
+      color: var(--button-text);
+    }
+
+    .button:hover {
+      background: var(--accent-strong);
+      transform: translateY(-2px);
+    }
+
+    .secondary-button,
+    .share-button {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .secondary-button:hover,
+    .share-button:hover {
+      border-color: var(--accent-strong);
+      color: var(--accent-strong);
+    }
+
+    .content-section {
+      padding: 56px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .card,
+    .panel {
+      padding: 24px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--surface);
+    }
+
+    .muted,
+    .members-intro {
+      color: var(--muted);
+    }
+
+    .members-intro {
+      max-width: 620px;
+      margin-bottom: 28px;
+    }
+
+    .members-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .member-card {
+      overflow: hidden;
+      min-width: 0;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 180ms ease, border-color 180ms ease;
+    }
+
+    .member-card:hover,
+    .member-card:focus-visible {
+      transform: translateY(-6px);
+      border-color: var(--accent-strong);
+      outline: none;
+    }
+
+    .member-art {
+      position: relative;
+      display: grid;
+      place-items: center;
+      height: 190px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 100%, var(--accent) 0%, transparent 68%),
+        linear-gradient(160deg, var(--surface), var(--background));
+    }
+
+    .member-art::before,
+    .member-art::after {
+      position: absolute;
+      content: "";
+      border: 1px solid var(--accent-strong);
+      border-radius: 50%;
+      opacity: 0.28;
+    }
+
+    .member-art::before {
+      width: 145px;
+      height: 145px;
+    }
+
+    .member-art::after {
+      width: 170px;
+      height: 170px;
+    }
+
+    .silhouette {
+      position: relative;
+      z-index: 1;
+      width: 112px;
+      height: 145px;
+      filter: drop-shadow(0 0 16px var(--accent));
+    }
+
+    .silhouette .head {
+      position: absolute;
+      top: 10px;
+      left: 37px;
+      width: 40px;
+      height: 51px;
+      border-radius: 48% 48% 44% 44%;
+      background: var(--accent-strong);
+      opacity: 0.82;
+    }
+
+    .silhouette .body-shape {
+      position: absolute;
+      bottom: 0;
+      left: 6px;
+      width: 100px;
+      height: 83px;
+      background: var(--accent-strong);
+      opacity: 0.72;
+      clip-path: polygon(34% 0, 66% 0, 78% 12%, 100% 35%, 91% 100%, 9% 100%, 0 35%, 22% 12%);
+    }
+
+    .silhouette-2 .head {
+      width: 43px;
+      height: 54px;
+      left: 35px;
+    }
+
+    .silhouette-2 .body-shape {
+      width: 106px;
+      left: 3px;
+    }
+
+    .silhouette-3 .head {
+      top: 8px;
+      height: 49px;
+      border-radius: 50%;
+    }
+
+    .silhouette-3 .body-shape {
+      height: 88px;
+    }
+
+    .silhouette-4 .head {
+      top: 12px;
+      width: 38px;
+      height: 48px;
+      left: 38px;
+    }
+
+    .silhouette-5 .head {
+      top: 9px;
+      width: 42px;
+      height: 53px;
+      left: 36px;
+    }
+
+    .member-info {
+      display: grid;
+      padding: 14px 10px 18px;
+    }
+
+    .member-number {
+      color: var(--accent-strong);
+      font-size: 0.72rem;
+      font-weight: bold;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .member-name {
+      margin: 5px 0 2px;
+      font-weight: bold;
+    }
+
+    .member-status {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .controls {
+      position: fixed;
+      z-index: 20;
+      top: 28%;
+      right: 18px;
+      display: grid;
+      gap: 14px;
+      width: 170px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+      box-shadow: 0 8px 28px #0002;
+    }
+
+    .control-group {
+      display: grid;
+      gap: 6px;
+    }
+
+    .control-group label,
+    .form-field label {
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: bold;
+    }
+
+    .theme-buttons {
+      display: flex;
+      gap: 4px;
+    }
+
+    .theme-buttons button,
+    .control-group select {
+      min-width: 0;
+      padding: 8px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--background);
+      color: var(--text);
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .theme-buttons button {
+      flex: 1;
+    }
+
+    .theme-buttons button[aria-pressed="true"] {
+      border-color: var(--accent-strong);
+      background: var(--accent);
+      color: var(--button-text);
+      font-weight: bold;
+    }
+
+    .control-group select {
+      width: 100%;
+    }
+
+    .profile-modal,
+    .fan-view {
+      position: fixed;
+      z-index: 30;
+      inset: 0;
+      overflow-y: auto;
+      background: var(--background);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 180ms ease, visibility 180ms ease;
+    }
+
+    .profile-modal {
+      z-index: 40;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: #09070fba;
+    }
+
+    .profile-modal.open,
+    .fan-view.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .profile-modal-card {
+      position: relative;
+      width: min(420px, 100%);
+      padding: 28px;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      background: var(--surface);
+      text-align: center;
+    }
+
+    .profile-modal-card h3 {
+      margin: 8px 0 4px;
+      font-size: 2rem;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      background: var(--background);
+      color: var(--text);
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .fan-content {
+      width: min(100% - 40px, 900px);
+      margin: 0 auto;
+    }
+
+    .fan-hero {
+      padding: 38px 0 22px;
+      text-align: center;
+    }
+
+    .fan-hero h2 {
+      margin: 6px 0;
+      font-size: clamp(2.4rem, 8vw, 4.5rem);
+    }
+
+    .fan-hero p:last-child {
+      max-width: 620px;
+      margin: 12px auto;
+      color: var(--muted);
+    }
+
+    .fan-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      padding-bottom: 50px;
+    }
+
+    .panel h3 {
+      margin-top: 0;
+    }
+
+    .notice {
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--background);
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .form-field {
+      margin-top: 14px;
+    }
+
+    .form-field label {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .form-field input,
+    .form-field textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--background);
+      color: var(--text);
+    }
+
+    .form-field textarea {
+      min-height: 86px;
+      resize: vertical;
+    }
+
+    .avatar-picker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .avatar-choice {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      background: var(--background);
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    .avatar-choice.selected {
+      border-color: var(--accent-strong);
+      background: var(--accent);
+      outline: 2px solid var(--accent-strong);
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .form-message {
+      min-height: 1.5em;
+      color: var(--accent-strong);
+      font-size: 0.9rem;
+    }
+
+    .signed-in-card {
+      text-align: center;
+    }
+
+    .signed-in-avatar {
+      font-size: 3.2rem;
+    }
+
+    .signed-in-name {
+      margin: 4px 0;
+      color: var(--accent-strong);
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+
+    .fan-id,
+    .small-note {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .fan-entry {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .profile-button {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 1.25rem;
+      cursor: pointer;
+    }
+
+    .profile-menu {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      z-index: 25;
+      width: 205px;
+      padding: 8px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+      box-shadow: 0 10px 30px #0004;
+    }
+
+    .profile-menu[hidden] {
+      display: none;
+    }
+
+    .profile-menu button {
+      width: 100%;
+      padding: 10px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .profile-menu button:hover {
+      background: var(--background);
+      color: var(--accent-strong);
+    }
+
+    .menu-name {
+      padding: 9px 10px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      overflow-wrap: anywhere;
+    }
+
+    .fan-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .share-dialog {
+      position: fixed;
+      width: min(390px, calc(100% - 32px));
+      max-height: calc(100vh - 32px);
+      padding: 26px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 20px 70px #0007;
+    }
+
+    .share-dialog::backdrop {
+      background: #09070fcc;
+    }
+
+    .share-dialog h2 {
+      margin: 4px 0 8px;
+      font-size: 2rem;
+    }
+
+    .share-description {
+      color: var(--muted);
+    }
+
+    .share-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      background: var(--background);
+      color: var(--text);
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .share-option {
+      display: block;
+      width: 100%;
+      margin-top: 9px;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: var(--background);
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .share-option:hover,
+    .share-option:focus-visible {
+      border-color: var(--accent-strong);
+      outline: none;
+    }
+
+    .primary-share {
+      border-color: var(--accent-strong);
+      background: var(--accent);
+      color: var(--button-text);
+      font-weight: bold;
+    }
+
+    .share-message {
+      min-height: 1.5em;
+      margin-bottom: 0;
+      color: var(--accent-strong);
+      font-size: 0.88rem;
+    }
+
+    .decoration-layer {
+      position: fixed;
+      z-index: 1;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .falling-star {
+      position: absolute;
+      top: -50px;
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--accent-strong);
+      font-family: Georgia, serif;
+      font-size: 27px;
+      line-height: 1;
+      opacity: 0.46;
+      text-shadow: 0 0 12px var(--accent);
+      pointer-events: auto;
+      touch-action: none;
+      cursor: grab;
+      animation: fall linear forwards;
+    }
+
+    .falling-star .star {
+      display: block;
+      animation: twinkle 1.8s ease-in-out infinite alternate;
+    }
+
+    .falling-star.catching .star {
+      animation: pulse 500ms ease-in-out infinite alternate;
+    }
+
+    .falling-star.caught {
+      animation: fade 500ms ease forwards;
+      opacity: 1;
+    }
+
+    .caught-message {
+      position: fixed;
+      z-index: 50;
+      top: 26%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: var(--accent-strong);
+      font-weight: bold;
+      pointer-events: none;
+      animation: message 1.2s ease forwards;
+    }
+
+    @keyframes fall {
+      from { top: -50px; transform: rotate(-15deg); }
+      to { top: calc(100vh + 50px); transform: rotate(20deg); }
+    }
+
+    @keyframes twinkle {
+      from { transform: scale(0.82); }
+      to { transform: scale(1.12); }
+    }
+
+    @keyframes pulse {
+      to { transform: scale(1.55); }
+    }
+
+    @keyframes fade {
+      to { transform: scale(1.8) rotate(25deg); opacity: 0; }
+    }
+
+    @keyframes message {
+      0% { opacity: 0; transform: translate(-50%, -30%) scale(0.7); }
+      25% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -100%) scale(1); }
+    }
+
+    footer {
+      padding: 28px 0;
+      color: var(--muted);
+    }
+
+    @media (max-width: 800px) {
+      .members-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .fan-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .site-header {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .site-header nav {
+        width: 100%;
+        justify-content: space-between;
+        gap: 9px;
+      }
+
+      .members-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .member-art {
+        height: 170px;
+      }
+
+      .controls {
+        top: auto;
+        right: 12px;
+        bottom: 12px;
+        width: min(190px, calc(100% - 24px));
+      }
+
+      .fan-header {
+        align-items: flex-start;
+      }
+
+      .fan-header-actions {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .falling-star,
+      .falling-star .star,
+      .caught-message {
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="decoration-layer" aria-hidden="true"></div>
+
+  <aside class="controls" aria-label="Website appearance settings">
+    <div class="control-group">
+      <label>Light or dark mode</label>
+      <div class="theme-buttons" role="group" aria-label="Choose light or dark mode">
+        <button type="button" data-mode="day">☀️ Day</button>
+        <button type="button" data-mode="night">🌙 Night</button>
+        <button type="button" data-mode="auto">Auto</button>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <label for="era-picker">Comeback colors</label>
+      <select id="era-picker">
+        <option value="auto">✨ Surprise me</option>
+        <option value="bubblegum">💗 Bubblegum</option>
+        <option value="starlight">💜 Starlight</option>
+        <option value="ocean">🩵 Ocean</option>
+        <option value="cherry">❤️ Cherry</option>
+      </select>
+    </div>
+  </aside>
+
+  <div id="main-site">
+    <header class="site-header">
+      <a class="logo" href="#" aria-label="UNKNOWN! home">UNKNOWN!</a>
+
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#members">Members</a>
+        <a href="#music">Music</a>
+        <a href="#shows">Shows</a>
+        <a href="#for-fans" id="for-fans-link">For Fans</a>
+        <button class="share-button open-share" type="button">↗ Share</button>
+
+        <div class="fan-entry">
+          <button
+            class="profile-button hidden"
+            id="profile-button"
+            type="button"
+            aria-label="Open profile menu"
+            aria-expanded="false"
+          >👤</button>
+
+          <div class="profile-menu" id="profile-menu" hidden>
+            <div class="menu-name" id="menu-profile-name">Fan profile</div>
+            <button type="button" class="edit-profile-action">Edit profile</button>
+            <button type="button" class="logout-action">Log out</button>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow">Global K-pop group · Official website</p>
+        <h1>UNKNOWN!</h1>
+        <p class="hero-copy">
+          We are UNKNOWN! — bringing our own sound, stories, and energy
+          to fans around the world. The next chapter starts here.
+        </p>
+        <a class="button" href="#members">Meet the mystery</a>
+      </section>
+
+      <section class="content-section" id="about">
+        <p class="eyebrow">Get to know us</p>
+        <h2>Who is UNKNOWN!?</h2>
+        <div class="card">
+          <p>
+            We are a global music group inspired by K-pop, bold ideas,
+            and the people who make every performance unforgettable.
+            This is our space to share our music, news, and journey with you.
+          </p>
+          <p class="muted">Follow along as we get ready to introduce ourselves.</p>
+        </div>
+      </section>
+
+      <section class="content-section" id="members">
+        <p class="eyebrow">The faces behind the music</p>
+        <h2>Members</h2>
+        <p class="members-intro">
+          Five voices. One story. All five members are staying mysterious for now.
+          Click a silhouette to see the reveal message.
+        </p>
+
+        <div class="members-grid">
+          <button class="member-card" type="button" data-member="01">
+            <span class="member-art" aria-hidden="true">
+              <span class="silhouette"><span class="head"></span><span class="body-shape"></span></span>
+            </span>
+            <span class="member-info">
+              <span class="member-number">Member 01</span>
+              <span class="member-name">Identity unrevealed</span>
+              <span class="member-status">Coming soon</span>
+            </span>
+          </button>
+
+          <button class="member-card" type="button" data-member="02">
+            <span class="member-art" aria-hidden="true">
+              <span class="silhouette silhouette-2"><span class="head"></span><span class="body-shape"></span></span>
+            </span>
+            <span class="member-info">
+              <span class="member-number">Member 02</span>
+              <span class="member-name">Identity unrevealed</span>
+              <span class="member-status">Coming soon</span>
+            </span>
+          </button>
+
+          <button class="member-card" type="button" data-member="03">
+            <span class="member-art" aria-hidden="true">
+              <span class="silhouette silhouette-3"><span class="head"></span><span class="body-shape"></span></span>
+            </span>
+            <span class="member-info">
+              <span class="member-number">Member 03</span>
+              <span class="member-name">Identity unrevealed</span>
+              <span class="member-status">Coming soon</span>
+            </span>
+          </button>
+
+          <button class="member-card" type="button" data-member="04">
+            <span class="member-art" aria-hidden="true">
+              <span class="silhouette silhouette-4"><span class="head"></span><span class="body-shape"></span></span>
+            </span>
+            <span class="member-info">
+              <span class="member-number">Member 04</span>
+              <span class="member-name">Identity unrevealed</span>
+              <span class="member-status">Coming soon</span>
+            </span>
+          </button>
+
+          <button class="member-card" type="button" data-member="05">
+            <span class="member-art" aria-hidden="true">
+              <span class="silhouette silhouette-5"><span class="head"></span><span class="body-shape"></span></span>
+            </span>
+            <span class="member-info">
+              <span class="member-number">Member 05</span>
+              <span class="member-name">Identity unrevealed</span>
+              <span class="member-status">Coming soon</span>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <section class="content-section" id="music">
+        <p class="eyebrow">Listen now</p>
+        <h2>Our music</h2>
+        <div class="card">
+          <p>
+            New music is on the way. Follow us and be the first to hear
+            what UNKNOWN! has been working on.
+          </p>
+          <a
+            class="button"
+            href="https://www.youtube.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Find us on YouTube</a>
+        </div>
+      </section>
+
+      <section class="content-section" id="shows">
+        <p class="eyebrow">Come see us</p>
+        <h2>Upcoming shows</h2>
+        <div class="card">
+          <p class="muted">No shows announced just yet. Check back soon for updates!</p>
+        </div>
+      </section>
+
+      <section class="content-section" id="for-fans">
+        <p class="eyebrow">Your community is waiting</p>
+        <h2>For Fans</h2>
+        <div class="card">
+          <p>New fan? Join us and be part of our wonderful community!</p>
+          <button class="button" type="button" id="open-fan-area">
+            Open the fan area
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      © <span id="year"></span> UNKNOWN! · Made for our fans everywhere.
+    </footer>
+  </div>
+
+  <section class="fan-view" id="fan-view" aria-hidden="true">
+    <div class="fan-content">
+      <header class="fan-header">
+        <a class="logo" href="#" id="fan-home-link">UNKNOWN!</a>
+
+        <div class="fan-header-actions">
+          <button class="share-button open-share" type="button">↗ Share</button>
+          <a class="back-link" href="#" id="back-to-site">← Main site</a>
+
+          <div class="fan-entry">
+            <button
+              class="profile-button hidden"
+              id="fan-profile-button"
+              type="button"
+              aria-label="Open profile menu"
+              aria-expanded="false"
+            >👤</button>
+
+            <div class="profile-menu" id="fan-profile-menu" hidden>
+              <div class="menu-name" id="fan-menu-profile-name">Fan profile</div>
+              <button type="button" class="edit-profile-action">Edit profile</button>
+              <button type="button" class="logout-action">Log out</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="fan-hero">
+        <p class="eyebrow">A little corner for our fandom</p>
+        <h2>For Fans</h2>
+        <p>
+          Are you a new fan? Join us and be part of a wonderful community.
+          Create a little profile, pick an avatar, and make yourself at home!
+        </p>
+      </section>
+
+      <div class="fan-layout">
+        <section class="panel" id="account-panel">
+          <div id="account-forms">
+            <h3 id="account-heading">Join the fandom</h3>
+
+            <p class="notice">
+              <strong>Prototype notice:</strong> this demo stores one profile
+              only in this browser on this device. It is not a real online
+              account and is not visible to other visitors. Do not enter your
+              real name, address, phone number, password, or other private details.
+            </p>
+
+            <div id="create-form">
+              <div class="form-field">
+                <label for="display-name">Display name</label>
+                <input id="display-name" type="text" maxlength="24" placeholder="How should we call you?">
+              </div>
+
+              <div class="form-field">
+                <label for="username">Username (not your real name)</label>
+                <input id="username" type="text" maxlength="24" autocomplete="off" placeholder="Choose a username">
+              </div>
+
+              <div class="form-field">
+                <label for="bio">Bio</label>
+                <textarea id="bio" maxlength="160" placeholder="Tell us a little about yourself..."></textarea>
+              </div>
+
+              <div class="form-field">
+                <label>Choose your avatar</label>
+                <div class="avatar-picker" id="create-avatar-picker" aria-label="Choose your avatar">
+                  <button class="avatar-choice selected" type="button" aria-pressed="true" aria-label="Pink heart">💗</button>
+                  <button class="avatar-choice" type="button" aria-pressed="false" aria-label="Moon">🌙</button>
+                  <button class="avatar-choice" type="button" aria-pressed="false" aria-label="Blue heart">💙</button>
+                  <button class="avatar-choice" type="button" aria-pressed="false" aria-label="Star">⭐</button>
+                  <button class="avatar-choice" type="button" aria-pressed="false" aria-label="Butterfly">🦋</button>
+                  <button class="avatar-choice" type="button" aria-pressed="false" aria-label="Flower">🌸</button>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button class="button" type="button" id="create-account">Create account preview</button>
+                <button class="secondary-button" type="button" id="show-login">I already have a profile</button>
+              </div>
+            </div>
+
+            <div id="login-form" class="hidden">
+              <div class="form-field">
+                <label for="login-username">Username saved in this browser</label>
+                <input id="login-username" type="text" autocomplete="off" placeholder="Enter your username">
+              </div>
+
+              <div class="form-actions">
+                <button class="button" type="button" id="login-account">Log in</button>
+                <button class="secondary-button" type="button" id="show-create">Create a profile instead</button>
+              </div>
+            </div>
+
+            <p class="form-message" id="account-message" aria-live="polite"></p>
+          </div>
+
+          <div class="signed-in-card hidden" id="signed-in-card">
+            <div class="signed-in-avatar" id="signed-in-avatar">💗</div>
+            <div class="signed-in-name" id="signed-in-name">Fan name</div>
+            <div class="fan-id" id="signed-in-details"></div>
+            <p id="signed-in-bio" class="muted"></p>
+            <button class="button" type="button" id="edit-profile-main">Edit my profile</button>
+          </div>
+        </section>
+
+        <section class="panel hidden" id="profile-editor">
+          <h3>Edit your profile</h3>
+          <p class="muted">Change your display name, username, bio, or avatar.</p>
+
+          <div class="form-field">
+            <label for="edit-display-name">Display name</label>
+            <input id="edit-display-name" type="text" maxlength="24">
+          </div>
+
+          <div class="form-field">
+            <label for="edit-username">Username</label>
+            <input id="edit-username" type="text" maxlength="24" autocomplete="off">
+          </div>
+
+          <div class="form-field">
+            <label for="edit-bio">Bio</label>
+            <textarea id="edit-bio" maxlength="160"></textarea>
+          </div>
+
+          <div class="form-field">
+            <label>Choose your avatar</label>
+            <div class="avatar-picker" id="edit-avatar-picker" aria-label="Choose an avatar">
+              <button class="avatar-choice" type="button" aria-label="Pink heart">💗</button>
+              <button class="avatar-choice" type="button" aria-label="Moon">🌙</button>
+              <button class="avatar-choice" type="button" aria-label="Blue heart">💙</button>
+              <button class="avatar-choice" type="button" aria-label="Star">⭐</button>
+              <button class="avatar-choice" type="button" aria-label="Butterfly">🦋</button>
+              <button class="avatar-choice" type="button" aria-label="Flower">🌸</button>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="button" type="button" id="save-profile">Save changes</button>
+            <button class="secondary-button" type="button" id="cancel-edit">Cancel</button>
+          </div>
+          <p class="form-message" id="edit-message" aria-live="polite"></p>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <div
+    class="profile-modal"
+    id="member-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="member-modal-title"
+    aria-hidden="true"
+  >
+    <div class="profile-modal-card">
+      <button class="close-modal" type="button" aria-label="Close profile">×</button>
+      <p class="eyebrow" id="member-modal-number">Member 01</p>
+      <h3 id="member-modal-title">Identity unrevealed</h3>
+      <p class="muted">
+        This member’s profile is still a mystery.
+        Check back later for the official reveal!
+      </p>
+      <p class="muted">Name, role, and official accounts: coming soon.</p>
+    </div>
+  </div>
+
+  <dialog class="share-dialog" id="share-dialog" aria-labelledby="share-title">
+    <button class="share-close" id="close-share" type="button" aria-label="Close">×</button>
+    <p class="eyebrow">Spread the word</p>
+    <h2 id="share-title">Share UNKNOWN!</h2>
+    <p class="share-description">
+      Invite someone to discover UNKNOWN! and join the fandom.
+    </p>
+
+    <button class="share-option primary-share" id="native-share" type="button">📲 Share…</button>
+    <button class="share-option" id="whatsapp-share" type="button">💬 WhatsApp</button>
+    <button class="share-option" id="messenger-share" type="button">💙 Facebook / Messenger</button>
+    <button class="share-option" id="sms-share" type="button">✉️ Text message</button>
+    <button class="share-option" id="instagram-share" type="button">📸 Instagram — copy link</button>
+    <button class="share-option" id="copy-share" type="button">🔗 Copy link</button>
+
+    <p class="share-message" id="share-message" aria-live="polite"></p>
+  </dialog>
+
+  <script>
+    const ERA_NAMES = ["bubblegum", "starlight", "ocean", "cherry"];
+    const PROFILE_KEY = "unknown-fan-profile";
+    const LOGIN_KEY = "unknown-fan-logged-in";
+
+    let selectedMode = localStorage.getItem("unknown-theme-mode") || "auto";
+    let selectedEra = localStorage.getItem("unknown-era") || "auto";
+    let selectedAvatar = "💗";
+    let editAvatar = "💗";
+    let fanProfile = readProfile();
+    let activeStarCount = 0;
+    let decorationTimer;
+
+    function readProfile() {
+      try {
+        return JSON.parse(localStorage.getItem(PROFILE_KEY)) || null;
+      } catch {
+        return null;
+      }
+    }
+
+    function chooseEra() {
+      if (selectedEra === "auto") {
+        return ERA_NAMES[Math.floor(Math.random() * ERA_NAMES.length)];
+      }
+      return selectedEra;
+    }
+
+    function getCurrentTheme() {
+      if (selectedMode !== "auto") return selectedMode;
+      const hour = new Date().getHours();
+      return hour >= 7 && hour < 19 ? "day" : "night";
+    }
+
+    function applyAppearance() {
+      document.body.dataset.theme = getCurrentTheme();
+
+      document.querySelectorAll(".theme-buttons button").forEach((button) => {
+        button.setAttribute(
+          "aria-pressed",
+          button.dataset.mode === selectedMode
+        );
+      });
+    }
+
+    const eraPicker = document.getElementById("era-picker");
+    eraPicker.value = selectedEra;
+    document.body.dataset.era = chooseEra();
+
+    eraPicker.addEventListener("change", () => {
+      selectedEra = eraPicker.value;
+      localStorage.setItem("unknown-era", selectedEra);
+      document.body.dataset.era = chooseEra();
+    });
+
+    document.querySelectorAll(".theme-buttons button").forEach((button) => {
+      button.addEventListener("click", () => {
+        selectedMode = button.dataset.mode;
+        localStorage.setItem("unknown-theme-mode", selectedMode);
+        applyAppearance();
+      });
+    });
+
+    function showFanView() {
+      const view = document.getElementById("fan-view");
+      view.classList.add("open");
+      view.setAttribute("aria-hidden", "false");
+      document.body.classList.add("overlay-open");
+      closeMenus();
+      renderAccountState();
+    }
+
+    function hideFanView() {
+      const view = document.getElementById("fan-view");
+      view.classList.remove("open");
+      view.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("overlay-open");
+      closeMenus();
+    }
+
+    document.getElementById("for-fans-link").addEventListener("click", (event) => {
+      event.preventDefault();
+      showFanView();
+    });
+
+    document.getElementById("open-fan-area").addEventListener("click", showFanView);
+
+    document.getElementById("back-to-site").addEventListener("click", (event) => {
+      event.preventDefault();
+      hideFanView();
+    });
+
+    document.getElementById("fan-home-link").addEventListener("click", (event) => {
+      event.preventDefault();
+      hideFanView();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    function normalizeUsername(value) {
+      return value.trim().replace(/^@+/, "").replace(/\s+/g, "_");
+    }
+
+    function createFanId() {
+      return String(Math.floor(100000 + Math.random() * 900000));
+    }
+
+    function saveProfile(profile) {
+      fanProfile = profile;
+      localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
+      localStorage.setItem(LOGIN_KEY, "true");
+      renderAccountState();
+    }
+
+    function renderAccountState() {
+      const loggedIn = Boolean(
+        fanProfile && localStorage.getItem(LOGIN_KEY) === "true"
+      );
+
+      document.getElementById("account-forms").classList.toggle("hidden", loggedIn);
+      document.getElementById("signed-in-card").classList.toggle("hidden", !loggedIn);
+      document.getElementById("profile-editor").classList.toggle("hidden", !loggedIn);
+      document.getElementById("profile-button").classList.toggle("hidden", !loggedIn);
+      document.getElementById("fan-profile-button").classList.toggle("hidden", !loggedIn);
+
+      if (!loggedIn) return;
+
+      document.getElementById("signed-in-avatar").textContent = fanProfile.avatar;
+      document.getElementById("signed-in-name").textContent =
+        fanProfile.displayName || "Fan";
+      document.getElementById("signed-in-details").textContent =
+        "@" + fanProfile.username + " · Fan ID #" + fanProfile.fanId;
+      document.getElementById("signed-in-bio").textContent =
+        fanProfile.bio || "No bio added yet.";
+
+      const menuText =
+        fanProfile.avatar + " " + (fanProfile.displayName || fanProfile.username);
+
+      document.getElementById("menu-profile-name").textContent = menuText;
+      document.getElementById("fan-menu-profile-name").textContent = menuText;
+      fillEditForm();
+    }
+
+    function setAccountMessage(message) {
+      document.getElementById("account-message").textContent = message;
+    }
+
+    document.getElementById("create-account").addEventListener("click", () => {
+      const displayName = document.getElementById("display-name").value.trim();
+      const username = normalizeUsername(
+        document.getElementById("username").value
+      );
+      const bio = document.getElementById("bio").value.trim();
+
+      if (!username) {
+        setAccountMessage("Please choose a username first.");
+        return;
+      }
+
+      if (fanProfile) {
+        setAccountMessage(
+          "A profile is already saved in this browser. Use the log-in option."
+        );
+        return;
+      }
+
+      saveProfile({
+        displayName: displayName || username,
+        username,
+        bio,
+        avatar: selectedAvatar,
+        fanId: createFanId()
+      });
+
+      setAccountMessage("");
+    });
+
+    document.getElementById("show-login").addEventListener("click", () => {
+      document.getElementById("create-form").classList.add("hidden");
+      document.getElementById("login-form").classList.remove("hidden");
+      document.getElementById("account-heading").textContent = "Welcome back";
+      setAccountMessage("");
+    });
+
+    document.getElementById("show-create").addEventListener("click", () => {
+      document.getElementById("login-form").classList.add("hidden");
+      document.getElementById("create-form").classList.remove("hidden");
+      document.getElementById("account-heading").textContent = "Join the fandom";
+      setAccountMessage("");
+    });
+
+    document.getElementById("login-account").addEventListener("click", () => {
+      const username = normalizeUsername(
+        document.getElementById("login-username").value
+      );
+
+      if (!fanProfile) {
+        setAccountMessage("No profile is saved in this browser yet. Create one first.");
+        return;
+      }
+
+      if (username.toLowerCase() !== fanProfile.username.toLowerCase()) {
+        setAccountMessage("That username does not match the saved profile.");
+        return;
+      }
+
+      localStorage.setItem(LOGIN_KEY, "true");
+      setAccountMessage("");
+      renderAccountState();
+    });
+
+    function chooseAvatar(button, picker, callback) {
+      picker.querySelectorAll(".avatar-choice").forEach((choice) => {
+        choice.classList.remove("selected");
+        choice.setAttribute("aria-pressed", "false");
+      });
+
+      button.classList.add("selected");
+      button.setAttribute("aria-pressed", "true");
+      callback(button.textContent.trim());
+    }
+
+    const createAvatarPicker = document.getElementById("create-avatar-picker");
+
+    createAvatarPicker.querySelectorAll(".avatar-choice").forEach((button) => {
+      button.addEventListener("click", () => {
+        chooseAvatar(button, createAvatarPicker, (avatar) => {
+          selectedAvatar = avatar;
+        });
+      });
+    });
+
+    function fillEditForm() {
+      if (!fanProfile) return;
+
+      document.getElementById("edit-display-name").value =
+        fanProfile.displayName || "";
+      document.getElementById("edit-username").value =
+        fanProfile.username || "";
+      document.getElementById("edit-bio").value = fanProfile.bio || "";
+
+      const picker = document.getElementById("edit-avatar-picker");
+
+      picker.querySelectorAll(".avatar-choice").forEach((button) => {
+        const selected = button.textContent.trim() === fanProfile.avatar;
+        button.classList.toggle("selected", selected);
+        button.setAttribute("aria-pressed", String(selected));
+      });
+
+      editAvatar = fanProfile.avatar || "💗";
+    }
+
+    const editAvatarPicker = document.getElementById("edit-avatar-picker");
+
+    editAvatarPicker.querySelectorAll(".avatar-choice").forEach((button) => {
+      button.addEventListener("click", () => {
+        chooseAvatar(button, editAvatarPicker, (avatar) => {
+          editAvatar = avatar;
+        });
+      });
+    });
+
+    function openEditor() {
+      if (!fanProfile || localStorage.getItem(LOGIN_KEY) !== "true") return;
+
+      showFanView();
+      fillEditForm();
+      document.getElementById("profile-editor").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+      closeMenus();
+    }
+
+    document.querySelectorAll(".edit-profile-action").forEach((button) => {
+      button.addEventListener("click", openEditor);
+    });
+
+    document.getElementById("edit-profile-main").addEventListener("click", openEditor);
+
+    document.getElementById("save-profile").addEventListener("click", () => {
+      if (!fanProfile) return;
+
+      const username = normalizeUsername(
+        document.getElementById("edit-username").value
+      );
+
+      if (!username) {
+        document.getElementById("edit-message").textContent =
+          "Please choose a username.";
+        return;
+      }
+
+      fanProfile = {
+        ...fanProfile,
+        displayName:
+          document.getElementById("edit-display-name").value.trim() || username,
+        username,
+        bio: document.getElementById("edit-bio").value.trim(),
+        avatar: editAvatar
+      };
+
+      localStorage.setItem(PROFILE_KEY, JSON.stringify(fanProfile));
+      document.getElementById("edit-message").textContent = "Profile updated!";
+      renderAccountState();
+    });
+
+    document.getElementById("cancel-edit").addEventListener("click", () => {
+      fillEditForm();
+      document.getElementById("edit-message").textContent = "";
+    });
+
+    function logout() {
+      localStorage.removeItem(LOGIN_KEY);
+      closeMenus();
+      renderAccountState();
+      showFanView();
+
+      document.getElementById("account-heading").textContent = "Welcome back";
+      document.getElementById("create-form").classList.add("hidden");
+      document.getElementById("login-form").classList.remove("hidden");
+      setAccountMessage(
+        "You have logged out. Your demo profile remains saved in this browser."
+      );
+    }
+
+    document.querySelectorAll(".logout-action").forEach((button) => {
+      button.addEventListener("click", logout);
+    });
+
+    const profileButtons = [
+      document.getElementById("profile-button"),
+      document.getElementById("fan-profile-button")
+    ];
+
+    function closeMenus() {
+      document.querySelectorAll(".profile-menu").forEach((menu) => {
+        menu.hidden = true;
+      });
+
+      profileButtons.forEach((button) => {
+        button.setAttribute("aria-expanded", "false");
+      });
+    }
+
+    profileButtons.forEach((button) => {
+      button.addEventListener("click", (event) => {
+        event.stopPropagation();
+
+        const menu = button.parentElement.querySelector(".profile-menu");
+        const shouldOpen = menu.hidden;
+
+        closeMenus();
+        menu.hidden = !shouldOpen;
+        button.setAttribute("aria-expanded", String(shouldOpen));
+      });
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!event.target.closest(".fan-entry")) closeMenus();
+    });
+
+    const shareDialog = document.getElementById("share-dialog");
+    const shareMessage = document.getElementById("share-message");
+
+    function getShareUrl() {
+      return window.location.href.split("#")[0];
+    }
+
+    function getShareText() {
+      return "Discover UNKNOWN! — come meet us and join the fandom!";
+    }
+
+    function showShareMessage(message) {
+      shareMessage.textContent = message;
+    }
+
+    function isLocalFile() {
+      return window.location.protocol === "file:";
+    }
+
+    async function copyShareLink() {
+      if (isLocalFile()) {
+        showShareMessage(
+          "This page is only on your device right now. Publish it online first, then share its web address."
+        );
+        return false;
+      }
+
+      try {
+        await navigator.clipboard.writeText(getShareUrl());
+        showShareMessage("Link copied! Paste it into a message or Instagram DM.");
+        return true;
+      } catch {
+        const temporaryInput = document.createElement("textarea");
+        temporaryInput.value = getShareUrl();
+        temporaryInput.style.position = "fixed";
+        temporaryInput.style.opacity = "0";
+        document.body.appendChild(temporaryInput);
+        temporaryInput.select();
+
+        const copied = document.execCommand("copy");
+        temporaryInput.remove();
+
+        showShareMessage(
+          copied
+            ? "Link copied! Paste it into a message or Instagram DM."
+            : "Could not copy automatically. Copy the page address from your browser."
+        );
+
+        return copied;
+      }
+    }
+
+    document.querySelectorAll(".open-share").forEach((button) => {
+      button.addEventListener("click", () => {
+        shareMessage.textContent = "";
+        shareDialog.showModal();
+      });
+    });
+
+    document.getElementById("close-share").addEventListener("click", () => {
+      shareDialog.close();
+    });
+
+    document.getElementById("native-share").addEventListener("click", async () => {
+      if (isLocalFile()) {
+        showShareMessage("Publish the website online first so other people can open its link.");
+        return;
+      }
+
+      if (!navigator.share) {
+        await copyShareLink();
+        return;
+      }
+
+      try {
+        await navigator.share({
+          title: "UNKNOWN! — Official Website",
+          text: getShareText(),
+          url: getShareUrl()
+        });
+      } catch (error) {
+        if (error.name !== "AbortError") {
+          showShareMessage("Sharing isn’t available here. Try another option.");
+        }
+      }
+    });
+
+    document.getElementById("whatsapp-share").addEventListener("click", () => {
+      if (isLocalFile()) {
+        showShareMessage("Publish the website online first, then share its link.");
+        return;
+      }
+
+      const message = getShareText() + " " + getShareUrl();
+      window.open(
+        "https://wa.me/?text=" + encodeURIComponent(message),
+        "_blank",
+        "noopener,noreferrer"
+      );
+    });
+
+    document.getElementById("messenger-share").addEventListener("click", () => {
+      if (isLocalFile()) {
+        showShareMessage("Publish the website online first, then share its link.");
+        return;
+      }
+
+      const url =
+        "https://www.facebook.com/sharer/sharer.php?u=" +
+        encodeURIComponent(getShareUrl());
+
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+
+    document.getElementById("sms-share").addEventListener("click", () => {
+      if (isLocalFile()) {
+        showShareMessage("Publish the website online first, then share its link.");
+        return;
+      }
+
+      const message = getShareText() + " " + getShareUrl();
+      window.location.href = "sms:?body=" + encodeURIComponent(message);
+    });
+
+    document.getElementById("instagram-share").addEventListener("click", async () => {
+      if (isLocalFile()) {
+        showShareMessage("Publish the website online first, then share its link.");
+        return;
+      }
+
+      const instagramWindow = window.open(
+        "https://www.instagram.com/",
+        "_blank",
+        "noopener,noreferrer"
+      );
+
+      const copied = await copyShareLink();
+
+      if (copied && instagramWindow) {
+        showShareMessage("Link copied! Paste it into your Instagram message or story.");
+      } else if (!instagramWindow) {
+        showShareMessage("Link copied if your browser allowed it. Open Instagram and paste it into a message.");
+      }
+    });
+
+    document.getElementById("copy-share").addEventListener("click", copyShareLink);
+
+    function showCaughtMessage() {
+      const message = document.createElement("p");
+      message.className = "caught-message";
+      message.textContent = "Caught it! ✨";
+      document.body.appendChild(message);
+      window.setTimeout(() => message.remove(), 1300);
+    }
+
+    function removeStar(star) {
+      if (!star.isConnected) return;
+      star.remove();
+      activeStarCount--;
+    }
+
+    function catchStar(star) {
+      if (star.dataset.caught === "true") return;
+
+      star.dataset.caught = "true";
+      star.classList.remove("catching");
+      star.classList.add("caught");
+      showCaughtMessage();
+      window.setTimeout(() => removeStar(star), 500);
+    }
+
+    function createStar() {
+      if (activeStarCount >= 34) return;
+
+      const button = document.createElement("button");
+      const star = document.createElement("span");
+
+      button.type = "button";
+      button.className = "falling-star";
+      button.setAttribute(
+        "aria-label",
+        "Press and hold for two seconds to catch this star"
+      );
+      button.style.left = 2 + Math.random() * 94 + "%";
+      button.style.animationDuration = 11 + Math.random() * 9 + "s";
+      button.style.animationDelay = -Math.random() * 8 + "s";
+
+      star.className = "star";
+      star.textContent = "✦";
+      button.appendChild(star);
+
+      let holdTimer;
+
+      button.addEventListener("pointerdown", (event) => {
+        event.preventDefault();
+        if (button.dataset.caught === "true") return;
+
+        button.classList.add("catching");
+        holdTimer = window.setTimeout(() => catchStar(button), 2000);
+      });
+
+      function cancelHold() {
+        window.clearTimeout(holdTimer);
+        if (button.dataset.caught !== "true") {
+          button.classList.remove("catching");
+        }
+      }
+
+      button.addEventListener("pointerup", cancelHold);
+      button.addEventListener("pointercancel", cancelHold);
+      button.addEventListener("pointerleave", cancelHold);
+      button.addEventListener("animationend", (event) => {
+        if (event.target === button) removeStar(button);
+      });
+
+      document.querySelector(".decoration-layer").appendChild(button);
+      activeStarCount++;
+    }
+
+    function startDecorations() {
+      window.clearInterval(decorationTimer);
+      document.querySelector(".decoration-layer").replaceChildren();
+      activeStarCount = 0;
+
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      for (let i = 0; i < 22; i++) createStar();
+      decorationTimer = window.setInterval(createStar, 650);
+    }
+
+    const memberModal = document.getElementById("member-modal");
+    const memberModalNumber = document.getElementById("member-modal-number");
+
+    document.querySelectorAll(".member-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        memberModalNumber.textContent = "Member " + card.dataset.member;
+        memberModal.classList.add("open");
+        memberModal.setAttribute("aria-hidden", "false");
+        document.body.classList.add("overlay-open");
+      });
+    });
+
+    function closeMemberModal() {
+      memberModal.classList.remove("open");
+      memberModal.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("overlay-open");
+    }
+
+    memberModal.querySelector(".close-modal").addEventListener("click", closeMemberModal);
+
+    memberModal.addEventListener("click", (event) => {
+      if (event.target === memberModal) closeMemberModal();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closeMemberModal();
+        closeMenus();
+      }
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    applyAppearance();
+    renderAccountState();
+    startDecorations();
+
+    window.setInterval(() => {
+      if (selectedMode === "auto") applyAppearance();
+    }, 60000);
+  </script>
+</body>
+</html>
